@@ -1,9 +1,10 @@
 export const company = {
   name: "AVS Consultants LLC",
-  tagline: "Success begins with a single choice.",
+  tagline: "Reliable supply, expert solutions, always for you.",
   email: "avsconsultantsllc@gmail.com",
   phone: "408-621-5125",
-  // UEI, certification type and address are awaiting confirmation (plan.md, section 2).
+  location: "Livermore, California",
+  // UEI and certification type are awaiting confirmation (plan.md, section 2).
   identifiers: [
     { label: "CAGE code", value: "9EDT0" },
     { label: "California certification ID", value: "2030853" },

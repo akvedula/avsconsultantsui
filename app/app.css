@@ -4,13 +4,14 @@
 @theme {
   --font-sans: "Mona Sans Variable", system-ui, sans-serif;
 
-  --color-ink: #0e1430;
-  --color-navy: #1a2145;
-  --color-denim: #3a4f8f;
-  --color-steel: #9ba7c0;
-  --color-silver: #c8ced9;
-  --color-mist: #e9ecf2;
-  --color-sky: #8ec2ff;
+  --color-ink: #071d42;
+  --color-navy: #0a2a5c;
+  --color-denim: #0b5fb0;
+  --color-azure: #0a84e0;
+  --color-steel: #93abc9;
+  --color-silver: #c9d3e0;
+  --color-mist: #e8edf4;
+  --color-sky: #6fbcff;
 
   --radius-panel: 1.75rem;
 }
@@ -29,7 +30,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
 
   body {

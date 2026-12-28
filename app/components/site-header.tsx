@@ -8,14 +8,21 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 bg-navy text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
+    <header className="sticky top-0 z-10 border-b-4 border-azure bg-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-2 sm:px-8">
         <Link
           to="/"
-          className="py-2 text-lg font-bold tracking-tight"
+          className="flex shrink-0 items-center gap-3 text-xl font-bold tracking-tight"
           aria-label={`${company.name}, home`}
         >
-          AVS<span className="hidden sm:inline"> Consultants</span>
+          <img
+            src="/logo.webp"
+            alt=""
+            width="540"
+            height="540"
+            className="size-10 min-[380px]:size-14 sm:size-18"
+          />
+          <span className="hidden md:inline">{company.name}</span>
         </Link>
         <nav
           aria-label="Main"
@@ -31,7 +38,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            className="rounded-full bg-white px-3.5 py-2.5 text-ink hover:bg-silver sm:px-5"
+            className="rounded-full bg-navy px-3.5 py-2.5 text-white hover:bg-denim sm:px-5"
             to="/#contact"
           >
             Contact
