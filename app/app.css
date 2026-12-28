@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+@theme {
+  --font-sans: "Mona Sans Variable", system-ui, sans-serif;
+
+  --color-ink: #0e1430;
+  --color-navy: #1a2145;
+  --color-denim: #3a4f8f;
+  --color-steel: #9ba7c0;
+  --color-silver: #c8ced9;
+  --color-mist: #e9ecf2;
+  --color-sky: #8ec2ff;
+
+  --radius-panel: 1.75rem;
+}
+
+/* Brushed silver for full-width bands and large panels. */
+@utility bg-brushed {
+  background: linear-gradient(
+    105deg,
+    #e4e8ee,
+    #bcc4d1 45%,
+    #d9dee6 70%,
+    #b7c0ce
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: white;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2 {
+    font-stretch: 118%;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    word-spacing: 0.04em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-stretch: 110%;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  button,
+  label {
+    cursor: pointer;
+  }
+
+  :focus-visible,
+  label:has(:focus-visible) {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+  }
+}
+
+/* A block on the FPGA demo chip. Its position comes from inline percentages. */
+.chip-block {
+  position: absolute;
+  transition: all 900ms cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: var(--delay);
+}
+
+.chip-layer {
+  transition: opacity 500ms 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .chip-block,
+  .chip-layer {
+    transition: none;
+  }
+}
