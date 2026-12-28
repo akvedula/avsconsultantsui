@@ -60,7 +60,7 @@ services/contact/   Lambda form handler (phase 4)
 
 ## Contact form
 
-Until the AWS phase, the site opens a pre-filled email in the visitor's mail app. The planned form works like this:
+Until the AWS phase, email buttons open a chooser: Gmail, Outlook on the web, the device's mail app, or copying the address and message. A plain `mailto:` link does nothing for visitors with no mail app set up. The planned form works like this:
 
 1. The browser posts JSON to `/api/contact`, on the same domain so CORS isn't needed.
 2. CloudFront forwards it to API Gateway, which applies rate limits.

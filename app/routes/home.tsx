@@ -2,12 +2,12 @@ import { Link } from "react-router";
 import { Chip } from "../components/chip";
 import { CopyValue } from "../components/copy-value";
 import { Delivery } from "../components/delivery";
+import { EmailLink } from "../components/email-link";
 import { Enquiry } from "../components/enquiry";
 import { HowToOrder } from "../components/how-to-order";
 import { ServiceArt } from "../components/service-art";
 import { SupplyShowcase } from "../components/supply-showcase";
 import { company } from "../content/company";
-import { enquiryHref } from "../content/enquiry";
 import { officeSupplies } from "../content/services";
 
 export const meta = () => [
@@ -35,12 +35,12 @@ export default function Home() {
               needs.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <a
-                href={enquiryHref(company.email, officeSupplies)}
+              <EmailLink
+                service={officeSupplies}
                 className="rounded-full bg-white px-7 py-4 text-lg font-semibold text-ink hover:bg-silver"
               >
                 Email a request
-              </a>
+              </EmailLink>
               <Link
                 to="/office-supplies"
                 className="py-2 text-lg font-semibold underline underline-offset-4"

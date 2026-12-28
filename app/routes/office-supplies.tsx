@@ -1,8 +1,7 @@
 import { Delivery } from "../components/delivery";
+import { EmailLink } from "../components/email-link";
 import { HowToOrder } from "../components/how-to-order";
 import { SupplyTile } from "../components/supply-tile";
-import { company } from "../content/company";
-import { enquiryHref } from "../content/enquiry";
 import { officeSupplies } from "../content/services";
 import { supplies } from "../content/supplies";
 
@@ -27,12 +26,12 @@ export default function OfficeSupplies() {
             Send us the brand and product code of any office item. We will find
             it and quote you a price.
           </p>
-          <a
-            href={enquiryHref(company.email, officeSupplies)}
+          <EmailLink
+            service={officeSupplies}
             className="mt-9 inline-block rounded-full bg-white px-7 py-4 text-lg font-semibold text-ink hover:bg-silver"
           >
             Email a request
-          </a>
+          </EmailLink>
         </div>
       </div>
 

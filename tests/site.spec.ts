@@ -82,6 +82,28 @@ test("a supply request asks for the brand and product code", async ({
   }
 });
 
+test("email buttons offer webmail and copying", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const button = page.getByRole("link", { name: "Email a request" }).first();
+  await button.click();
+  const dialog = page.getByRole("dialog", { name: "How do you send email?" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Gmail" })).toHaveAttribute(
+    "href",
+    /^https:\/\/mail\.google\.com\/.*avsconsultantsllc/,
+  );
+  await expect(dialog.getByRole("link", { name: "Outlook" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Mail app" })).toHaveAttribute(
+    "href",
+    /^mailto:/,
+  );
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(button).toBeFocused();
+});
+
 test("unknown addresses show the not found page", async ({ page }) => {
   await page.goto("/no-such-page");
   await expect(

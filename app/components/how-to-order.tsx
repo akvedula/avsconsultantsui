@@ -1,6 +1,6 @@
 import { company } from "../content/company";
-import { enquiryHref } from "../content/enquiry";
 import { officeSupplies } from "../content/services";
+import { EmailLink } from "./email-link";
 
 const steps = [
   {
@@ -60,12 +60,12 @@ export function HowToOrder() {
               </div>
             ))}
           </dl>
-          <a
-            href={enquiryHref(company.email, officeSupplies)}
+          <EmailLink
+            service={officeSupplies}
             className="mt-6 inline-block rounded-full bg-navy px-7 py-4 text-lg font-semibold text-white hover:bg-denim"
           >
             Email a request
-          </a>
+          </EmailLink>
           <p className="mt-4 text-sm wrap-anywhere sm:text-base">
             {company.email}
           </p>

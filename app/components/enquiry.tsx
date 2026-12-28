@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { company, telHref } from "../content/company";
-import { enquiryHref } from "../content/enquiry";
 import { type ServiceId, services } from "../content/services";
+import { EmailLink } from "./email-link";
 
 export function Enquiry() {
   const [selected, setSelected] = useState<ServiceId>("office");
@@ -41,20 +41,20 @@ export function Enquiry() {
           </ul>
         </div>
         <div className="mt-auto pt-8">
-          <a
-            href={enquiryHref(company.email, service)}
+          <EmailLink
+            service={service}
             className="inline-block rounded-full bg-navy px-7 py-4 text-lg font-semibold text-white hover:bg-denim"
           >
             Write the email
-          </a>
+          </EmailLink>
           <p className="mt-6">
             Or write to{" "}
-            <a
+            <EmailLink
+              service={service}
               className="font-semibold break-words underline underline-offset-4"
-              href={`mailto:${company.email}`}
             >
               {company.email}
-            </a>{" "}
+            </EmailLink>{" "}
             or call{" "}
             <a
               className="font-semibold whitespace-nowrap underline underline-offset-4"

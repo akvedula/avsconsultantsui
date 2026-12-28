@@ -47,8 +47,8 @@ Status: **building locally first**. AWS work (phase 4 onward) is paused until th
 4. **Newsletter:** do you send one? _Suggested: remove it._
 5. **"Joining us":** is that form for clients, job applicants, or both? _Assumed: clients._
 6. **Identifiers:** what is your UEI? What is the CA certification (Small Business, DVBE, other), and is it current? OK to remove FEIN and DUNS?
-7. **Address:** is 117 Toiyabe Ct an office or a home? _Suggested: show only city and state if it is a home._
-8. **Brand:** do you have a logo? Keep the navy, or start fresh?
+7. **Address:** is 117 Toiyabe Ct an office or a home? _Suggested: show only city and state if it is a home._ The business card says Livermore, CA. **Answered: city and state only, and no personal names on the site.**
+8. **Brand:** do you have a logo? Keep the navy, or start fresh? **Answered: the logo and colors come from the business card.** `public/logo.webp` was extracted from the card image, as there is no SVG original.
 
 ### Needed before launch
 
@@ -77,7 +77,7 @@ Status: **building locally first**. AWS work (phase 4 onward) is paused until th
 
 Colorful, confident and practical. Built with the `frontend-design` skill in `.claude/skills/`.
 
-- **Color:** navy and silver, as on the original site, chosen by the owner. Brushed silver marks key sections and one light blue is used for highlights. No orange or purple: the owner found an earlier version too close to FedEx.
+- **Color:** navy, blue and silver, matched to the business card. Brushed silver marks key sections and one light blue is used for highlights. No orange or purple: the owner found an earlier version too close to FedEx.
 - **Type:** Mona Sans throughout, set wide and bold for headings. Self-hosted.
 - **Signature visual:** an illustrated display of items we deliver, ending with "anything else your office needs". An interactive chip explains FPGA porting further down.
 - **Ordering:** clients email the brand and product code, then AVS finds the item and quotes a price. No item pickers, quantities or cart: the owner rejected that approach. Items shown are examples, never a full catalog.
