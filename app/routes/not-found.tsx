@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 export const meta = () => [
-  { title: "Page not found | AVS Consultants LLC" },
+  { title: "AVS Consultants LLC | Page not found" },
   { name: "robots", content: "noindex" },
 ];
 

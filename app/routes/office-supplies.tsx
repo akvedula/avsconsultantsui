@@ -6,7 +6,7 @@ import { officeSupplies } from "../content/services";
 import { supplies } from "../content/supplies";
 
 export const meta = () => [
-  { title: "Office supplies for public agencies | AVS Consultants LLC" },
+  { title: "AVS Consultants LLC | Office supplies for public agencies" },
   {
     name: "description",
     content:

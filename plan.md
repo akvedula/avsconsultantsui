@@ -46,7 +46,7 @@ Status: **building locally first**. AWS work (phase 4 onward) is paused until th
 3. **Booking:** do people use it? _Suggested: replace it with "Request a consultation" through the contact form, or link to Calendly or Google Calendar._
 4. **Newsletter:** do you send one? _Suggested: remove it._
 5. **"Joining us":** is that form for clients, job applicants, or both? _Assumed: clients._
-6. **Identifiers:** what is your UEI? What is the CA certification (Small Business, DVBE, other), and is it current? OK to remove FEIN and DUNS?
+6. **Identifiers:** what is your UEI? **Answered: CLCVAEQ9MCB4.** What is the CA certification (Small Business, DVBE, other), and is it current? OK to remove FEIN and DUNS?
 7. **Address:** is 117 Toiyabe Ct an office or a home? _Suggested: show only city and state if it is a home._ The business card says Livermore, CA. **Answered: city and state only, and no personal names on the site.**
 8. **Brand:** do you have a logo? Keep the navy, or start fresh? **Answered: the logo and colors come from the business card.** `public/logo.webp` was extracted from the card image, as there is no SVG original.
 
