@@ -11,7 +11,7 @@ import { company } from "../content/company";
 import { officeSupplies } from "../content/services";
 
 export const meta = () => [
-  { title: "Office supplies for public agencies | AVS Consultants LLC" },
+  { title: "AVS Consultants LLC | Office supplies for public agencies" },
   {
     name: "description",
     content:
@@ -54,14 +54,14 @@ export default function Home() {
       </div>
 
       <section id="credentials" className="bg-brushed">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_2fr] lg:items-center">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 xl:grid-cols-[1fr_2fr] xl:items-center">
           <h2 className="text-4xl">For procurement teams</h2>
-          <dl className="grid gap-8 md:grid-cols-2">
+          <dl className="flex flex-col gap-x-4 gap-y-8 md:flex-row md:justify-between">
             {company.identifiers.map((id) => (
               <div key={id.label}>
                 <dt className="text-lg">{id.label}</dt>
-                <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <span className="text-4xl font-bold tabular-nums sm:text-5xl">
+                <dd className="mt-1 flex items-center gap-3">
+                  <span className="text-2xl font-bold tabular-nums">
                     {id.value}
                   </span>
                   <CopyValue label={id.label} value={id.value} />

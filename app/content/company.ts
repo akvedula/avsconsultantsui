@@ -4,8 +4,9 @@ export const company = {
   email: "avsconsultantsllc@gmail.com",
   phone: "408-621-5125",
   location: "Livermore, California",
-  // UEI and certification type are awaiting confirmation (plan.md, section 2).
+  // The certification type is awaiting confirmation (plan.md, section 2).
   identifiers: [
+    { label: "Unique Entity ID (UEI)", value: "CLCVAEQ9MCB4" },
     { label: "CAGE code", value: "9EDT0" },
     { label: "California certification ID", value: "2030853" },
   ],
