@@ -2,7 +2,7 @@
 
 Rebuild https://www.avsconsultantsllc.com/ (Wix) as a React site hosted on AWS.
 
-Status: **building locally first**. AWS work (phase 4 onward) is paused until the local site is approved. Site reviewed 2026-12-27.
+Status: **setting up AWS hosting**, without the form backend. Steps are in [infra/README.md](infra/README.md). Site reviewed 2026-12-27.
 
 ## 1. What exists today
 
@@ -34,7 +34,7 @@ Status: **building locally first**. AWS work (phase 4 onward) is paused until th
 **Domain and email**
 
 - The domain is registered through Wix, uses Wix nameservers, and expires 2027-04-22.
-- MX and SPF records point to Google, so **the domain may have live Google email**. DNS changes must preserve it.
+- MX and SPF records point to Google, but the owner confirmed there is no email on this domain.
 - No DMARC record was found.
 
 ## 2. Questions
@@ -52,9 +52,9 @@ Status: **building locally first**. AWS work (phase 4 onward) is paused until th
 
 ### Needed before launch
 
-9. Do you use email at @avsconsultantsllc.com, and is Google Workspace billed through Wix?
-10. Do you already have an AWS account? Which inbox should receive form messages?
-11. Is there data to export from Wix first (contacts, bookings, subscribers, form submissions)?
+9. Do you use email at @avsconsultantsllc.com, and is Google Workspace billed through Wix? **Answered: no email on this domain.**
+10. Do you already have an AWS account? Which inbox should receive form messages? **Answered: the account exists. The form comes after launch; email buttons are used until then.**
+11. Is there data to export from Wix first (contacts, bookings, subscribers, form submissions)? **Answered: no.**
 
 ## 3. Proposed site
 
@@ -144,10 +144,10 @@ Visitor -> CloudFront -> private S3 bucket (site files)
 Move DNS first and the registration later, so two risky changes don't overlap.
 
 1. Export Wix data and all Wix DNS records.
-2. Recreate every record in Route 53, including Google MX, SPF and site verification.
+2. Create the Route 53 zone. The domain has no email, so the Google MX records are dropped, and SPF and DMARC reject all mail. Keep the site verification record.
 3. Issue the TLS certificate and test everything on the CloudFront URL.
 4. Switch the domain to Route 53 nameservers in Wix. Wix says to unassign the domain from the site first and that propagation can take up to 48 hours, so pick a quiet period.
-5. Verify the site, redirects, form, and email in both directions. Submit the new sitemap to Google Search Console.
+5. Verify the site, redirects and email buttons. Submit the new sitemap to Google Search Console.
 6. Transfer the registration out of Wix, well before it expires on 2027-04-22. Transfers can take about 7 days. Changing registrant contact details can trigger a 60-day transfer lock, so avoid that beforehand.
 7. Cancel Wix **only after** the transfer completes and email billing is confirmed separate.
 
