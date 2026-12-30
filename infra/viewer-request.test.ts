@@ -11,6 +11,10 @@ const visit = (uri: string, host = "www.avsconsultantsllc.com") =>
   handler({ request: { uri, headers: { host: { value: host } } } });
 
 describe("viewer request", () => {
+  it("avoids syntax that CloudFront's runtime rejects", () => {
+    expect(source).not.toMatch(/\?\.|\?\?/);
+  });
+
   it.each([
     ["/", "/index.html"],
     ["/office-supplies", "/office-supplies/index.html"],

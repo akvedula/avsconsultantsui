@@ -109,7 +109,7 @@ export class SiteStack extends Stack {
         {
           httpStatus: 404,
           responseHttpStatus: 404,
-          responsePagePath: "/__spa-fallback.html",
+          responsePagePath: "/404/index.html",
           ttl: Duration.minutes(1),
         },
       ],

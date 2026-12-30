@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from "vite";
 
 /**
  * Makes `npm run preview` serve prerendered pages the way CloudFront will:
- * /about returns about/index.html, and unknown pages return the fallback.
+ * /about returns about/index.html, and unknown pages return the not found page.
  */
 function prerenderedPreview(): Plugin {
   return {
@@ -17,7 +17,7 @@ function prerenderedPreview(): Plugin {
         if (extname(pathname) === "") {
           const page = join(pathname, "index.html");
           const known = existsSync(join("build/client", page));
-          req.url = known ? page : "/__spa-fallback.html";
+          req.url = known ? page : "/404/index.html";
         }
         next();
       });

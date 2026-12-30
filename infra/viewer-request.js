@@ -1,5 +1,6 @@
 // CloudFront Function, run on every request. It runs in CloudFront's own
-// JavaScript runtime, so it can't import anything.
+// JavaScript runtime, so it can't import anything or use newer syntax such as
+// optional chaining. A syntax error there makes every page return 503.
 
 const CANONICAL = "https://www.avsconsultantsllc.com";
 
@@ -16,7 +17,7 @@ function handler(event) {
   const path = request.uri.replace(/\/+$/, "") || "/";
   const target = REDIRECTS[path];
 
-  if (request.headers.host?.value === "avsconsultantsllc.com") {
+  if (request.headers.host.value === "avsconsultantsllc.com") {
     return redirect(CANONICAL + (target || request.uri));
   }
   if (target) return redirect(target);
