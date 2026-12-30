@@ -120,6 +120,12 @@ test("unknown addresses show the not found page", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("unknown addresses never load the homepage first", async ({ request }) => {
+  const html = await (await request.get("/no-such-page")).text();
+  expect(html).toContain("Page not found");
+  expect(html).not.toContain("Office supplies for public agencies");
+});
+
 test("titles start with the company name", async ({ page }) => {
   for (const path of ["/", "/office-supplies", "/no-such-page"]) {
     await open(page, path);
