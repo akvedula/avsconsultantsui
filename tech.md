@@ -11,7 +11,7 @@ Versions were checked against the npm registry on 2026-12-27. `package-lock.json
 | Framework         | React 19, React Router 8 (framework mode), Vite 8 | You        |
 | Styling           | Tailwind CSS 4                                    | You        |
 | Hosting           | S3 + CloudFront, defined with AWS CDK             | You        |
-| Contact form      | Lambda + SES email, messages not stored           | You        |
+| Contact form      | After launch: Lambda + SES, messages not stored   | You        |
 | Language          | TypeScript 7, strict mode                         | Default    |
 | Runtime           | Node 24 LTS, pinned in `.nvmrc`                   | Default    |
 | Package manager   | npm                                               | Default    |
@@ -46,7 +46,7 @@ app/
   root.tsx      document shell and error page
   routes.ts     route table
 tests/          Playwright tests
-infra/          AWS CDK (phase 4)
+infra/          AWS CDK
 services/contact/   Lambda form handler (phase 4)
 ```
 
@@ -70,6 +70,8 @@ Until the AWS phase, email buttons open a chooser: Gmail, Outlook on the web, th
 Message contents are never logged.
 
 ## AWS
+
+Setup and domain switch steps are in [infra/README.md](infra/README.md).
 
 - Private S3 bucket that only CloudFront can read.
 - ACM certificate in `us-east-1`, as CloudFront requires.
